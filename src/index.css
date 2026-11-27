@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Colours (see DESIGN.md). Change the whole look here. ---------- */
+:root {
+  --bg: #f1eee8;
+  --surface: #faf8f3;
+  --ink: #16181d;
+  --muted: #3a3f4b;
+  --line: #d8d3c8;
+  --accent: #b93514;
+  --accent-ink: #ffffff;
+}
+.dark {
+  --bg: #121315;
+  --surface: #1a1b1e;
+  --ink: #ece9e2;
+  --muted: #a3a29b;
+  --line: #2b2c30;
+  --accent: #ff8a5c;
+  --accent-ink: #121315;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* No scroll or entrance animations anywhere. Only hover colour changes. */
+
+/* Hero decoration: static, so it costs nothing on slow devices */
+.dot-grid {
+  background-image: radial-gradient(var(--line) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+
+/* Pointer cursor on real buttons (Tailwind 4 resets it to the arrow) */
+button:not(:disabled) {
+  cursor: pointer;
+}
