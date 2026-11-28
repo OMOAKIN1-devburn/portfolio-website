@@ -1,5 +1,7 @@
 import os
 import re
+import json
+import urllib.request
 import smtplib
 from datetime import datetime, timezone
 from email.message import EmailMessage
@@ -12,7 +14,7 @@ from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_sqlalchemy import SQLAlchemy
 
-load_dotenv()  # reads backend/.env
+load_dotenv()  # reads backend/.envs
 
 app = Flask(__name__)
 
@@ -49,19 +51,26 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 def send_email(name: str, email: str, text: str) -> None:
-    """Email the message to you. Reply-To is the visitor, so 'Reply' goes to them."""
-    msg = EmailMessage()
-    msg["Subject"] = f"Portfolio message from {name}"
-    msg["From"] = os.environ["SMTP_USER"]
-    msg["To"] = os.environ["MAIL_TO"]
-    msg["Reply-To"] = email
-    msg.set_content(f"Name: {name}\nEmail: {email}\n\n{text}")
-
-    host = os.getenv("SMTP_HOST", "smtp.gmail.com")
-    port = int(os.getenv("SMTP_PORT", "465"))
-    with smtplib.SMTP_SSL(host, port) as server:
-        server.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
-        server.send_message(msg)
+    """Email the message to you with Resend (HTTPS, works on Render free)."""
+    payload = {
+        "from": os.getenv("MAIL_FROM", "Portfolio <onboarding@resend.dev>"),
+        "to": [os.environ["MAIL_TO"]],
+        "subject": f"Portfolio message from {name}",
+        "reply_to": email,
+        "text": f"Name: {name}\nEmail: {email}\n\n{text}",
+    }
+    req = urllib.request.Request(
+        "https://api.resend.com/emails",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}",
+            "Content-Type": "application/json",
+            "User-Agent": "portfolio-backend/1.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        resp.read()
 
 
 @app.get("/api/health")
