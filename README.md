@@ -89,7 +89,8 @@ All text, links, projects, education and experience live in `src/content.ts`.
 
 ## Roadmap
 
-- Next project: 3D motion combined with a backend
+- Keep improving the design, speed and content
+- Add new projects as I finish them
 
 ## Author
 
