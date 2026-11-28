@@ -119,7 +119,8 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href="#home" className="font-display text-lg font-semibold">{site.name || site.headline}</a>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex xl:gap-8
+">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className="text-base text-muted transition-colors hover:text-ink hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-8">{n.label}</a>
           ))}
@@ -129,7 +130,7 @@ export function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-md border border-line md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-md border border-line lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -141,7 +142,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg px-5 py-2 md:hidden">
+        <nav id="mobile-menu" aria-label="Mobile" className="border-t border-line bg-bg px-5 py-2 lg:hidden">
           {nav.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block rounded-md px-2 py-3 transition-colors active:bg-surface">{n.label}</a>
           ))}
@@ -155,7 +156,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pb-24 pt-8 text-base text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {new Date().getFullYear()} {site.name}</p>
         <ul className="flex gap-5">
           {site.github && <li><a className="transition-colors hover:text-ink hover:underline hover:decoration-accent hover:decoration-2 hover:underline-offset-4" href={site.github} target="_blank" rel="noopener noreferrer"><i className="fa-brands fa-github mr-2" aria-hidden="true" />GitHub</a></li>}
@@ -183,7 +184,7 @@ export function BackToTop() {
     <a
       href="#home"
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0 active:scale-95"
+      className="fixed bottom-20 right-6 z-40 grid h-12 w-12 place-items-center rounded-full bg-accent text-accent-ink shadow-lg transition duration-200 hover:-translate-y-1 hover:shadow-xl motion-reduce:hover:translate-y-0 active:scale-95"
     >
       <i className="fa-solid fa-arrow-up" aria-hidden="true" />
     </a>

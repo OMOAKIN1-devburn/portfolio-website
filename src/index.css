@@ -71,3 +71,19 @@ body {
 button:not(:disabled) {
   cursor: pointer;
 }
+
+/* Readable text on every device */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+@media (min-width: 1024px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 1536px) {
+  html {
+    font-size: 125%;
+  }
+}
