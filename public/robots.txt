@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://olamide-akinola-portfolio.netlify.app/sitemap.xml
