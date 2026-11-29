@@ -54,10 +54,7 @@ export const site = {
   subheadline: "Building Practical Web Applications",
   lead: "React and TypeScript on the front end, Flask and PostgreSQL behind it, and Three.js when a project needs 3D.",
 
-  nowBuilding: {
-    label: "the Flask API behind this contact form",
-    detail: "my first Python, Flask and SQL backend",
-  } as { label: string; detail: string } | null,
+  nowBuilding: null as { label: string; detail: string } | null,
 };
 
 export const availability: { status: string; text: string } | null = {
@@ -67,7 +64,7 @@ export const availability: { status: string; text: string } | null = {
 
 export const about: string[] = [
   "I build web applications from the interface to the database. On the front end that means React, TypeScript and Tailwind CSS; behind it, Python with Flask and PostgreSQL; and when a project needs 3D in the browser, Three.js with React Three Fiber.",
-  "My projects include the Wildlife Anatomy Museum, an interactive 3D anatomy explorer, FlowSpace, a productivity dashboard, and smaller JavaScript apps such as a world clock and a quiz. I am now building up my backend skills with Python, Flask and SQL, starting with the API behind this site's contact form.",
+  "My projects include the Wildlife Anatomy Museum, an interactive 3D anatomy explorer, FlowSpace, a productivity dashboard, and smaller JavaScript apps such as a world clock and a quiz. This site has a Flask API and a PostgreSQL database behind its contact form, and I keep learning with every project I build.",
 ];
 
 export const techGroups: TechGroup[] = [
@@ -184,7 +181,7 @@ export const backendProjects: Project[] = [
     title: "Portfolio contact API",
     summary:
       "A Flask API behind this site's contact form. It validates each message, limits repeat requests, saves it to a SQL database and emails it to me.",
-    tech: ["Python", "Flask", "SQLAlchemy", "SMTP"],
+    tech: ["Python", "Flask", "SQLAlchemy", "PostgreSQL", "Resend"],
     github: "https://github.com/OMOAKIN1-devburn/portfolio-website",
   },
 ];
